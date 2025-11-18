@@ -1,0 +1,7 @@
+spring:
+  application:
+    name: demoProject
+
+server:
+  port: 7001
+  servlet.context-path: /demo

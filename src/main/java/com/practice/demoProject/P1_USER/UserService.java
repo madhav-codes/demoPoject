@@ -1,0 +1,52 @@
+package com.practice.demoProject.P1_USER;
+
+import com.practice.demoProject.Bean.User;
+import com.practice.demoProject.exceptionHandler.ApiCallException;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestClientException;
+import org.springframework.web.client.RestTemplate;
+
+import java.util.Arrays;
+import java.util.List;
+
+@Service
+public class UserService {
+
+    @Value("${thirdPartyUsersUrl}")
+    String API_URL;
+
+    @Autowired
+    RestTemplate restTemplate;
+
+    @Autowired
+    UserUtil userUtil;
+
+    public List<User> getUserList() {
+        try{
+            User[] users=restTemplate.getForObject(API_URL,User[].class);
+            if(users==null) {
+                throw new ApiCallException("Received null response from external API");
+            }
+            return Arrays.asList(users);
+        }
+        catch(RestClientException ex) {
+            throw new RestClientException("Failed to fetch data from API", ex);
+        }
+    }
+
+    public User randomUser(){
+        try{
+            User[] users=restTemplate.getForObject(API_URL,User[].class);
+            if(users==null){
+                throw new ApiCallException("Received null response from external API");
+            }
+            int r= userUtil.generateRandomNumber();
+            return users[r];
+        }
+        catch(RestClientException ex) {
+            throw new RestClientException("Failed to fetch data from API", ex);
+        }
+    }
+}
