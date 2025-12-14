@@ -1,4 +1,4 @@
-package com.practice.demoProject.Bean;
+package com.practice.demoProject.P1_RestApi.Bean;
 
 import lombok.*;
 

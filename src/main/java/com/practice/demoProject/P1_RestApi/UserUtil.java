@@ -1,4 +1,4 @@
-package com.practice.demoProject.P1_USER;
+package com.practice.demoProject.P1_RestApi;
 
 import org.springframework.stereotype.Component;
 
